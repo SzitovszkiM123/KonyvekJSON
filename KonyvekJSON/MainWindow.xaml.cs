@@ -54,7 +54,34 @@ namespace KonyvekJSON
                     this.orszag = orszag;
                 }
             }
+            public class KonyvSor
+            {
+                public string cim { get; set; }
+                public string szerzok { get; set; }
+                public string kiado { get; set; }
+                public int kiadas_ev { get; set; }
+                public string orszag { get; set; }
+                public int oldalszam { get; set; }
+                public string kategoriak { get; set; }
+                public int ar { get; set; }
+                public bool elkeszult { get; set; }
 
+                public Konyv konyv;
+
+                public KonyvSor(Konyv k)
+                {
+                    this.konyv = k;
+                    this.cim = k.cim;
+                    this.szerzok = listaSzoveg(k.szerzok);
+                    this.kiado = k.kiado.nev;
+                    this.kiadas_ev = k.kiado.kiadas_ev;
+                    this.orszag = k.kiado.orszag;
+                    this.oldalszam = k.oldalszam;
+                    this.kategoriak = listaSzoveg(k.kategoriak);
+                    this.ar = k.ar;
+                    this.elkeszult = k.elkeszult;
+                }
+            }
         }
     }
 }
